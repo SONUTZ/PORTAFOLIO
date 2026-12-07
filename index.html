@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 .portrait{position:relative;isolation:isolate;width:min(100%,350px);justify-self:center;align-self:center;padding:16px;background:#162744;border:1px solid #395178;border-radius:28px;box-shadow:0 24px 74px #0007}
 .portrait:before{content:"";position:absolute;z-index:-1;inset:-33px -36px;background-image:radial-gradient(#557bab 1px,transparent 1.5px);background-size:13px 13px;mask-image:linear-gradient(135deg,transparent 12%,#000 90%);pointer-events:none}
 .photo-box{overflow:hidden;border-radius:16px;aspect-ratio:1/1.04;background:#22345a}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 27%}
 .portrait figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px 1px;font-size:.89rem}
 .portrait figcaption span{color:var(--muted)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
@@ -71,6 +71,16 @@ img{display:block;max-width:100%}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .project{padding:25px;transition:border-color .22s,transform .22s}
 .project:hover{border-color:#647eaa;transform:translateY(-3px)}
+.event-card{display:flex;flex-direction:column;gap:12px}
+.event-card .meta,.event-card h3{margin:0}
+.event-card .actions{margin-top:auto;padding-top:4px}
+.event-cover,.event-gallery img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.event-cover{aspect-ratio:16/10;object-fit:contain;background:var(--bg)}
+.event-card details{margin-top:0}
+.event-gallery{display:grid;gap:12px;margin-top:15px}
+.event-gallery figure{margin:0}
+.event-gallery figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+.event-card .score{color:var(--accent);font-size:.95rem;font-weight:650}
 .project p,.tool p,.degree p,.section-copy,.contact p{color:var(--muted)}
 .project .meta{display:block;margin-bottom:10px}
 .tags{list-style:none;padding:0!important;margin:16px 0 0!important;gap:7px}
@@ -128,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="actions"><a class="button primary" href="#proyecto">Explorar proyectos</a><a class="button" href="#contacto">Contactar</a><button class="button" type="button" id="print-cv" hidden>Guardar CV en PDF</button></div>
       </div>
       <figure class="portrait">
-        <div class="photo-box"><img src="data:image/webp;base64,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" width="175" height="262" fetchpriority="high" alt="Fotografía de Jorge Rodríguez Sobrino"></div>
+        <div class="photo-box"><img src="assets/jorge-rodriguez.webp" width="1086" height="1448" fetchpriority="high" alt="Fotografía de Jorge Rodríguez Sobrino"></div>
         <figcaption><strong>Jorge Rodríguez Sobrino</strong><span>Perú</span></figcaption>
       </figure>
     </div>
@@ -143,9 +153,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><p class="label">Trayectoria</p><h2>Experiencia</h2></div>
       <div class="timeline">
         <article class="job" data-reveal>
-          <p class="meta">Agrovision Perú S.A.C. · Ago 2026 – Actualidad</p>
+          <p class="meta">Agrovision Perú S.A.C. · 04/08/2026 – 04/12/2026</p>
           <h3>Auxiliar de Información de R&amp;R</h3>
-          <ul><li>Reviso y homologo las bases diarias de personal de alto rendimiento y ausentismo de campo y packing.</li><li>Cruzo información de zonas, líderes y supervisores para elaborar listas que el área revisa antes de decidir sobre bajas, suspensiones o reubicaciones.</li></ul>
+          <ul><li>Revisé y homologué las bases diarias de personal de alto rendimiento y ausentismo de campo y packing.</li><li>Crucé información de zonas, líderes y supervisores para elaborar listas que el área revisa antes de decidir sobre bajas, suspensiones o reubicaciones.</li></ul>
         </article>
         <article class="job" data-reveal>
           <p class="meta">Procesadora Perú S.A.C. · Ago 2023 – Jul 2026</p>
@@ -168,8 +178,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="button" data-filter="talento" aria-pressed="false">Talento</button>
         <button type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
         <button type="button" data-filter="analitica" aria-pressed="false">Analítica</button>
+        <button type="button" data-filter="hackathons" aria-pressed="false">Hackathons</button>
       </div>
       <div class="projects">
+        <article class="card project event-card" data-reveal data-category="analitica hackathons">
+          <p class="meta">Cajathon · Caja Trujillo</p>
+          <h3>XSpectra-e · Alerta temprana de deterioro de pago</h3>
+          <img class="event-cover" src="assets/xspectra-tablero.webp" width="713" height="571" loading="lazy" decoding="async" alt="Tablero XSpectra-e con indicadores de riesgo y una lista de alertas prioritarias">
+          <p>Desarrollamos un prototipo para ayudar a un equipo de cobranzas a priorizar qué clientes revisar antes de un posible atraso.</p>
+          <ul class="tags"><li>Riesgo crediticio</li><li>KPIs</li><li>Datos sintéticos</li></ul>
+          <details>
+            <summary>Ver desarrollo y capturas</summary>
+            <ul>
+              <li>Cruzamos señales de cartera, como la variación de depósitos y del uso de la línea de crédito, para explorar indicios de deterioro.</li>
+              <li>Construimos un tablero con estados de riesgo, filtros por territorio simulado y una cola de revisión priorizada según la capacidad diaria.</li>
+              <li>Mi aporte se centró en el análisis de datos y los indicadores de evaluación, como anticipación al atraso, precisión entre los primeros casos priorizados y alertas estacionales.</li>
+            </ul>
+            <p>El prototipo usa datos sintéticos. Los conteos y porcentajes de las capturas corresponden a escenarios de demostración.</p>
+            <div class="event-gallery">
+              <figure><a href="assets/xspectra-senales.webp"><img src="assets/xspectra-senales.webp" width="1267" height="325" loading="lazy" decoding="async" alt="Gráfico de dispersión del cambio en depósitos frente al uso de crédito"></a><figcaption>Cruce de señales por cliente.</figcaption></figure>
+              <figure><a href="assets/xspectra-territorios.webp"><img src="assets/xspectra-territorios.webp" width="1279" height="475" loading="lazy" decoding="async" alt="Gráficos y tabla de selección para revisión por territorio simulado"></a><figcaption>Resumen de selección por territorio simulado.</figcaption></figure>
+            </div>
+          </details>
+          <div class="actions"><a class="button" href="https://xspectrae.vercel.app/" target="_blank" rel="noopener">Explorar prototipo XSpectra-e</a></div>
+        </article>
+        <article class="card project event-card" data-reveal data-category="analitica hackathons">
+          <p class="meta">Hackathon IA PUCP · 2026 · Equipo OPEN-CODE</p>
+          <h3>Clima Andino · Pronóstico local para explorar heladas</h3>
+          <img class="event-cover" src="assets/clima-mapa.webp" width="1050" height="652" loading="lazy" decoding="async" alt="Mapa de temperatura mínima por celda en la interfaz de Clima Andino">
+          <p>Desarrollamos un prototipo de pronóstico local para ayudar a técnicos agrarios a identificar zonas con temperaturas previstas bajo cero en la Cordillera Blanca.</p>
+          <p class="score">Puntaje público en Kaggle: 0.42789 a 0.44521</p>
+          <ul class="tags"><li>Python</li><li>CNN + Ridge</li><li>Streamlit</li><li>Kaggle</li></ul>
+          <details>
+            <summary>Ver desarrollo y capturas</summary>
+            <ul>
+              <li>Combinamos una red convolucional y un modelo Ridge, con pesos de 50 % para cada uno, para transformar el pronóstico global GFS en mapas de aproximadamente 3 km por celda.</li>
+              <li>Integramos el modelo en Streamlit con datos GFS de Open-Meteo. La app permite consultar coordenadas, la temperatura mínima prevista, la hora de mayor frío y una serie horaria con un umbral de 0 °C.</li>
+              <li>Comparamos el ensamble con el modelo CNN anterior y documentamos el entrenamiento, los envíos de Kaggle y las pruebas de la aplicación en GitHub.</li>
+            </ul>
+            <p>Es un pronóstico experimental por celda para orientar la revisión de zonas. Una consulta por coordenadas usa la celda más cercana.</p>
+            <div class="event-gallery">
+              <figure><a href="assets/clima-alerta.webp"><img src="assets/clima-alerta.webp" width="1035" height="644" loading="lazy" decoding="async" alt="Pronóstico horario de temperatura y línea de umbral de cero grados"></a><figcaption>Temperatura prevista por hora en una ubicación consultada.</figcaption></figure>
+              <figure><a href="assets/clima-kaggle.webp"><img src="assets/clima-kaggle.webp" width="1044" height="501" loading="lazy" decoding="async" alt="Envíos de Kaggle con puntuaciones públicas de 0.42789 y 0.44521"></a><figcaption>Comparación de envíos en Kaggle.</figcaption></figure>
+            </div>
+          </details>
+          <div class="actions"><a class="button" href="https://github.com/SONUTZ/Clima-Andino-OPEN-CODE" target="_blank" rel="noopener">Ver código y documentación</a></div>
+        </article>
         <article class="card project" data-reveal data-category="talento analitica">
           <span class="meta">Simulación de portafolio</span><h3>Desarrollo organizacional corporativo</h3>
           <p>Caso con 240 colaboradores ficticios en tres empresas. Conecta carrera, desempeño, sucesión y desarrollo.</p>
